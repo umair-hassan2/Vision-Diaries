@@ -4,12 +4,14 @@
 
 # Site
 title: Vision Diaries
-subtitle: 'ML and AI Research Notes and Experiments'
+subtitle: ''
 description: ''
 keywords:
 author: Umair Hassan
 language: en
 timezone: ''
+logo: /images/image-net-banner.webp
+favicon: /images/image-net-banner.webp
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
@@ -105,3 +107,8 @@ deploy:
   type: git
   repo: git@github-personal:umair-hassan2/Vision-Diaries.git
   branch: gh-pages
+
+social:
+  github: https://github.com/umair-hassan2
+  linkedin: https://www.linkedin.com/in/umair-hassan2/
+  twitter: https://x.com/umair

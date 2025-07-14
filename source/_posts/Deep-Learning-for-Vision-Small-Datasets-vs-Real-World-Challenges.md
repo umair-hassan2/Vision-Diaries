@@ -2,6 +2,7 @@
 title: 'Deep Learning for Vision: Small Datasets vs. Real-World Challenges'
 date: 2025-07-12 10:50:05  
 tags: MachineLearning, ComputerVision, ModelTraining, DataSets
+author: Umair Hassan
 ---
 
 Object detection has always been at the heart of computer vision and machine learning. These types of models can be trained by collecting better datasets, designing stronger architectures, learning better features, and applying techniques to avoid overfitting while improving model generalization.  
