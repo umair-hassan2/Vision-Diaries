@@ -289,13 +289,54 @@ The main challenge was ensuring fairness doesn't destroy learning. We decompose 
 
 ---
 
-## Coming Soon: Full Implementation & Proofs
+## 6. Experimental Results
 
-In the next update, I will share:
+To validate the approach, I ran experiments on a 5-arm Bernoulli bandit with reward probabilities [0.1, 0.3, 0.2, 0.2, 0.2] over a horizon of T=10,000 (seed 42). Fairness quotas were set uniformly to 0.2 for each arm (i.e., each arm should get exactly 20% exposure in expectation). The dual step size was η₀=0.1
 
-- Graphs comparing Fair-UCB with Standard UCB
-- Examples of practical applications in content recommendation and resource allocation
-  $$
+The key metric here is **cumulative regret normalized by $\sqrt T$**, which helps visualize the regret growth rate:
+
+- If the curve plateaus, regret is $O(\log T)$ or better.
+- If it grows linearly, regret is $O(\sqrt T)$.
+
+![Cumulative Regret over √T for UCB, FairUCB, and Primal-Dual UCB](/Vision-Diaries/images/cumulative_regret_over_sqrt_t.svg)
+
+<!-- Alt text for accessibility and SEO -->
+
+**Figure 1:** Cumulative regret divided by $\sqrt t$ vs. time steps t. Standard UCB (blue) quickly identifies the best arm (mean 0.3) and achieves near-constant normalized regret, consistent with O(log T) total regret. Primal-Dual UCB (green) enforce the 20% exposure quotas, forcing continued pulls of suboptimal arms, leading to linearly growing normalized regret, an empirical evidence of the $O(\sqrt T)$ fairness cost discussed in Section 4.4.
+
+To make this behavior more explicit, we additionally visualize the **empirical pull fractions** of each arm over time.
+
+![Arm 1 Pull Fraction](/Vision-Diaries/images/pull_fraction_arm_1.svg)
+**Figure 2(a):** Empirical pull fraction for Arm 1 (mean 0.1). Under Primal-Dual UCB, exposure converges to the target quota of 0.2, whereas Standard UCB rapidly suppresses pulls of this suboptimal arm.
+
+![Arm 2 Pull Fraction](/Vision-Diaries/images/pull_fraction_arm_2.svg)
+**Figure 2(b):** Empirical pull fraction for Arm 2 (mean 0.3, optimal arm). Standard UCB concentrates almost all probability mass on this arm and assigns 69.3% of pulls to this arm, while Primal-Dual UCB limits its exposure to satisfy the fairness constraint.
+
+![Arm 3 Pull Fraction](/Vision-Diaries/images/pull_fraction_arm_3.svg)
+**Figure 2(c):** Empirical pull fraction for Arm 3 (mean 0.2). Primal-Dual UCB maintains the prescribed exposure, while Standard UCB gradually reduces pulls in favor of the optimal arm.
+
+![Arm 4 Pull Fraction](/Vision-Diaries/images/pull_fraction_arm_4.svg)
+**Figure 2(d):** Empirical pull fraction for Arm 4 (mean 0.2). Exposure under Primal-Dual UCB converges to the quota, whereas Standard UCB violates the constraint.
+
+![Arm 5 Pull Fraction](/Vision-Diaries/images/pull_fraction_arm_5.svg)
+**Figure 2(e):** Empirical pull fraction for Arm 5 (mean 0.2). Similar behavior is observed, confirming consistent satisfaction of exposure constraints.
+
+Together, Figures 2(a–e) explain the regret trends observed in Figure 1. Standard UCB minimizes regret by aggressively exploiting the optimal arm, while Primal-Dual UCB deliberately allocates pulls to suboptimal arms to satisfy fairness constraints. This forced exploration accounts for the additional $O(\sqrt T)$ regret term, while remaining sublinear overall.
+
+These results confirm that:
+
+- Standard UCB is highly efficient when fairness is ignored.
+- The primal-dual mechanism successfully trades off reward for provable fairness without catastrophic regret (still sublinear).
+
+This matches the theoretical bound: the extra $O(\sqrt T)$ term is the unavoidable price for hard exposure guarantees.
+
+> **Reproducibility and Further Experiments.**  
+> All experiments and figures in this section are fully reproducible.  
+> To explore alternative reward distributions, fairness quotas, horizons, or algorithms, readers can clone the repository and run the provided experiment scripts:
+>
+> **Repository:** https://github.com/umair-hassan2/fair-ucb
+>
+> The code is modular and allows easy extension for additional bandit settings and fairness constraints.
 
 ---
 
