@@ -72,6 +72,7 @@ markdown:
   disable_rules:
   plugins:
     - '@renbaoshuo/markdown-it-katex'
+    - markdown-it-footnote
   anchors:
     level: 2
     collisionSuffix: ''
